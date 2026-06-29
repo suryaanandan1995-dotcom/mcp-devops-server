@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "devops": {
+      "command": "python",
+      "args": ["-m", "server.main"],
+      "cwd": "/absolute/path/to/mcp-devops-server",
+      "env": {
+        "KUBECONFIG": "/absolute/path/to/.kube/config",
+        "MCP_DEFAULT_NAMESPACE": "default",
+        "MCP_ALLOW_WRITE": "false"
+      }
+    }
+  }
+}

@@ -1,0 +1,57 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mcp-devops-server"
+version = "0.1.0"
+description = "An MCP server exposing safe, read-only-by-default DevOps and Kubernetes tools to any AI agent."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Surya A", email = "suryaanandan1995@gmail.com" }]
+keywords = ["mcp", "model-context-protocol", "kubernetes", "devops", "ai-agents", "llm"]
+classifiers = [
+    "Programming Language :: Python :: 3.11",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Topic :: System :: Systems Administration",
+]
+dependencies = [
+    "mcp>=1.2.0",
+    "kubernetes>=29.0.0",
+    "fastapi>=0.110.0",
+    "uvicorn>=0.29.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0.0", "ruff>=0.4.0"]
+
+[project.urls]
+Homepage = "https://github.com/suryaanandan1995-dotcom/mcp-devops-server"
+Repository = "https://github.com/suryaanandan1995-dotcom/mcp-devops-server"
+
+[project.scripts]
+mcp-devops-server = "server.main:main"
+
+[tool.setuptools]
+packages = ["server", "tools"]
+
+[tool.pytest.ini_options]
+addopts = "-q"
+testpaths = ["tests"]
+
+# Lenient ruff configuration -- catch the obvious issues, stay out of the way.
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W"]
+ignore = [
+    "E501",  # line length is handled loosely on purpose
+    "E402",  # allow intentional late imports (lazy k8s loading)
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["F811"]

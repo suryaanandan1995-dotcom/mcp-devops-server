@@ -1,0 +1,13 @@
+# Core MCP server runtime
+mcp>=1.2.0
+
+# Kubernetes API access
+kubernetes>=29.0.0
+
+# Optional HTTP transport / health endpoints
+fastapi>=0.110.0
+uvicorn>=0.29.0
+
+# Dev / test tooling
+pytest>=8.0.0
+ruff>=0.4.0

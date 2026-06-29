@@ -1,0 +1,68 @@
+<mxfile host="app.diagrams.net" agent="mcp-devops-server" version="24.0.0">
+  <diagram id="mcp-devops-arch" name="Architecture">
+    <mxGraphModel dx="1100" dy="700" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="826" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <mxCell id="title" value="MCP DevOps Server — Architecture" style="text;html=1;align=center;verticalAlign=middle;fontSize=20;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="360" y="20" width="440" height="30" as="geometry" />
+        </mxCell>
+
+        <mxCell id="agents" value="AI Agents&#10;(Claude Desktop, IDEs, custom agents)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="60" y="120" width="220" height="90" as="geometry" />
+        </mxCell>
+
+        <mxCell id="transport" value="MCP Transport&#10;stdio (default) / HTTP (optional)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="360" y="120" width="220" height="90" as="geometry" />
+        </mxCell>
+
+        <mxCell id="server" value="FastMCP Server&#10;(server/main.py)&#10;Tool Registry &amp; @mcp.tool() handlers" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="360" y="280" width="220" height="100" as="geometry" />
+        </mxCell>
+
+        <mxCell id="gate" value="Safety Gate&#10;read-only default&#10;MCP_ALLOW_WRITE flag" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="640" y="290" width="180" height="80" as="geometry" />
+        </mxCell>
+
+        <mxCell id="tools" value="Tool Implementations (tools/)&#10;pods · deployments · nodes · helm · cloud_cost" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="330" y="450" width="280" height="90" as="geometry" />
+        </mxCell>
+
+        <mxCell id="k8s" value="Kubernetes API&#10;(kubernetes Python SDK)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="60" y="620" width="200" height="80" as="geometry" />
+        </mxCell>
+
+        <mxCell id="helm" value="Helm CLI&#10;(subprocess: helm list -o json)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="370" y="620" width="200" height="80" as="geometry" />
+        </mxCell>
+
+        <mxCell id="cloud" value="Cloud Cost API&#10;(stub / pluggable)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=12;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="680" y="620" width="200" height="80" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e1" style="endArrow=classic;startArrow=classic;html=1;" edge="1" parent="1" source="agents" target="transport">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" style="endArrow=classic;startArrow=classic;html=1;" edge="1" parent="1" source="transport" target="server">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" style="endArrow=classic;html=1;" edge="1" parent="1" source="server" target="gate">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" style="endArrow=classic;html=1;" edge="1" parent="1" source="server" target="tools">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" style="endArrow=classic;html=1;" edge="1" parent="1" source="tools" target="k8s">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" style="endArrow=classic;html=1;" edge="1" parent="1" source="tools" target="helm">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" style="endArrow=classic;html=1;dashed=1;" edge="1" parent="1" source="tools" target="cloud">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
